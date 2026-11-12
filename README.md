@@ -19,6 +19,9 @@ This service listens on port 8001. SQL migration `./main migrate` runs as an Arg
 4. QA, UAT, pre-prod, and prod move only by a pull request in shopsphere-gitops. Prod still needs a person to press Sync.
 
 Account numbers in these pictures are masked. Non-prod ends in 7726. Prod ends in 6823. Management ends in 5105.
+
+Every environment in both accounts has the same shape. ECR images and the private image bucket are copied to `us-west-1` as well as across accounts. Database, Redis, queue, and JWT passwords rotate every 30 days through a Lambda in that environment. The shop does not accept file uploads, so there is no virus-scanning function.
+
 The product service is the catalog. It stores products, prices, stock, and the image URL. It is a Go service and listens on port 8001.
 
 
