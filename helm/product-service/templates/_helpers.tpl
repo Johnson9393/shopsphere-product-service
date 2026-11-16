@@ -2,35 +2,32 @@
 {{- .Chart.Name }}
 {{- end }}
 
-{{- define "app.dbEnv" -}}
-- name: PRODUCT_DB_SSLMODE
-  value: require
-- name: PRODUCT_DB_HOST
+{{- define "app.runtimeEnv" -}}
+- name: SERVER_PORT
+  value: "8001"
+- name: AWS_REGION
+  value: {{ .Values.awsRegion | default "us-east-1" | quote }}
+- name: DB_HOST
   valueFrom:
     secretKeyRef:
       name: product-db
       key: host
-- name: PRODUCT_DB_READ_HOST
-  valueFrom:
-    secretKeyRef:
-      name: product-db
-      key: reader
-- name: PRODUCT_DB_PORT
+- name: DB_PORT
   valueFrom:
     secretKeyRef:
       name: product-db
       key: port
-- name: PRODUCT_DB_USER
+- name: DB_USER
   valueFrom:
     secretKeyRef:
       name: product-db
       key: username
-- name: PRODUCT_DB_PASSWORD
+- name: DB_PASSWORD
   valueFrom:
     secretKeyRef:
       name: product-db
       key: password
-- name: PRODUCT_DB_NAME
+- name: DB_NAME
   valueFrom:
     secretKeyRef:
       name: product-db
