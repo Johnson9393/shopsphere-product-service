@@ -20,7 +20,7 @@ This service listens on port 8001. SQL migration `./main migrate` runs as an Arg
 
 Account numbers in these pictures are masked. Non-prod ends in 7726. Prod ends in 6823. Management ends in 5105.
 
-Every environment in both accounts has the same shape. ECR images and the private image bucket are copied to `us-west-1` as well as across accounts. Database, Redis, queue, and JWT passwords rotate every 7 days through a Lambda in that environment. The shop does not accept file uploads, so there is no virus-scanning function.
+Every environment in both accounts has the same shape. ECR images and the private image bucket are copied to `us-west-1` as well as across accounts. The database password, the queue password, and the JWT are created by a Lambda in that account and stored in Secrets Manager. Terraform keeps the secret name. External Secrets mounts the value into the pod. Redis uses IAM authentication and has no stored password. The Lambda rotates those passwords every 7 days. The shop does not accept file uploads, so there is no virus-scanning function.
 
 The product service is the catalog. It stores products, prices, stock, and the image URL. It is a Go service and listens on port 8001.
 

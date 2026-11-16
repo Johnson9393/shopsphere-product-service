@@ -5,6 +5,9 @@ replicaCount: 2
 service:
   port: 8001
 containerPort: 8001
+projectName: shopsphere
+environment: dev
+secretStore: shopsphere
 migration:
   enabled: true
   command:
